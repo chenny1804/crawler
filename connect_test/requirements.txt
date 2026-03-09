@@ -1,0 +1,6 @@
+# TCP/UDP连接数测试工具依赖
+
+PyYAML>=6.0
+
+# 可选：如果使用Python 3.10以下版本，需要安装typing-extensions
+# typing-extensions>=4.0.0

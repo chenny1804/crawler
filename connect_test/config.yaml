@@ -1,0 +1,44 @@
+# TCP/UDP连接数测试工具配置文件
+
+# 运行模式: server 或 client
+mode: "server"
+
+# 测试协议: tcp 或 udp
+protocol: "tcp"
+
+# 服务器配置 (mode=server时生效)
+server:
+  # 服务器监听地址
+  host: "0.0.0.0"
+  # 服务器监听端口
+  port: 8888
+  # 最大并发连接数
+  max_connections: 100000
+  # 连接统计更新间隔(秒)
+  stats_interval: 3
+  # 日志文件路径
+  log_file: "server.log"
+
+# 客户端配置 (mode=client时生效)
+client:
+  # 服务器地址
+  server_host: "127.0.0.1"
+  # 服务器端口
+  server_port: 8888
+  # 并发连接配置 (连接数列表)
+  connection_counts: [50, 100, 200]
+  # 每个连接间隔(秒) - 避免同时建立所有连接
+  connection_interval: 0.1
+  # 心跳间隔(秒)
+  heartbeat_interval: 30
+  # 测试持续时间(秒)，0表示无限
+  test_duration: 300
+  # 客户端日志文件
+  log_file: "client.log"
+
+# 通用配置
+common:
+  # 调试模式
+  debug: true
+  # 缓冲区大小
+  buffer_size: 1024
